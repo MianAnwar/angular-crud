@@ -15,7 +15,7 @@ export class <%= classify(name) %>Service {
   }
 
   findById(id: string): Observable<<%= classify(name) %>> {
-    const url = `${this.api}/${id}`;
+    const url = `${this.api}/${encodeURIComponent(id)}`;
     const params = { <%=id.name%>: id };
     return this.http.get<<%= classify(name) %>>(url, {params, headers});
   }
@@ -43,7 +43,7 @@ export class <%= classify(name) %>Service {
     let params = new HttpParams();
     let url = '';
     if (entity.<%=id.name%>) {
-      url = `${this.api}/${entity.<%=id.name%>.toString()}`;
+      url = `${this.api}/${encodeURIComponent(entity.<%=id.name%>.toString())}`;
       params = new HttpParams().set('ID', entity.<%=id.name%>.toString());
       return this.http.put<<%= classify(name) %>>(url, entity, {headers, params});
     } else {
@@ -56,7 +56,7 @@ export class <%= classify(name) %>Service {
     let params = new HttpParams();
     let url = '';
     if (entity.<%=id.name%>) {
-      url = `${this.api}/${entity.<%=id.name%>.toString()}`;
+      url = `${this.api}/${encodeURIComponent(entity.<%=id.name%>.toString())}`;
       params = new HttpParams().set('ID', entity.<%=id.name%>.toString());
       return this.http.delete<<%= classify(name) %>>(url, {headers, params});
     }

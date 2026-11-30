@@ -12,7 +12,7 @@ export class FlightService {
   }
 
   findById(id: string): Observable<Flight> {
-    const url = `http://www.angular.at/api/flight/${id}`;
+    const url = `https://www.angular.at/api/flight/${encodeURIComponent(id)}`;
     const params = { 'id': id };
     const headers = new HttpHeaders().set('Accept', 'application/json');
     return this.http.get<Flight>(url, {params, headers});
@@ -29,7 +29,7 @@ export class FlightService {
   }
 
   find(filter: FlightFilter): Observable<Flight[]> {
-    const url = `http://www.angular.at/api/flight`;
+    const url = `https://www.angular.at/api/flight`;
     const headers = new HttpHeaders().set('Accept', 'application/json');
 
     const params = {
@@ -45,11 +45,11 @@ export class FlightService {
     let url = '';
     const headers = new HttpHeaders().set('content-type', 'application/json');
     if (entity.id) {
-      url = `http://www.angular.at/api/flight/${entity.id.toString()}`;
+      url = `https://www.angular.at/api/flight/${encodeURIComponent(entity.id.toString())}`;
       params = new HttpParams().set('ID', entity.id.toString());
       return this.http.put<Flight>(url, entity, {headers, params});
     } else {
-      url = `http://www.angular.at/api/flight`;
+      url = `https://www.angular.at/api/flight`;
       return this.http.post<Flight>(url, entity, {headers, params});
     }
   }
@@ -59,7 +59,7 @@ export class FlightService {
     let url = '';
     const headers = new HttpHeaders().set('content-type', 'application/json');
     if (entity.id) {
-      url = `http://www.angular.at/api/flight/${entity.id.toString()}`;
+      url = `https://www.angular.at/api/flight/${encodeURIComponent(entity.id.toString())}`;
       params = new HttpParams().set('ID', entity.id.toString());
       return this.http.delete<Flight>(url, {headers, params});
     }
